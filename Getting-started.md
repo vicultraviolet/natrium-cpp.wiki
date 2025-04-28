@@ -77,6 +77,8 @@ Natrium uses the premake5 build system, but here is info if you wish to use a [c
 
 You can download premake5 from https://premake.github.io, although you can find premake5 binaries in dependencies/premake/bin/
 
+You can find an example application here: https://github.com/vicultraviolet/natrium-cpp-example
+
 To generate project files, you first need to define a workspace and output directories, e.g.:
 
 ```lua
@@ -91,6 +93,8 @@ workspace "Example"
     objdir "bin-int/%{OUTPUT_DIR}/%{prj.name}/"
 
 include "natrium-cpp/Natrium-Premake.lua"
+
+project "YourProjectName"
 ```
 
 # Custom build systems
