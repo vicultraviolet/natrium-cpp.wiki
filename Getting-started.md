@@ -53,7 +53,7 @@ Install the following packages:
 sudo apt install vulkan-tools
 sudo apt install libvulkan-dev
 sudo apt install vulkan-validationlayers spirv-tools
-sudo apt install shaderc
+sudo apt install libshaderc-dev
 ```
 
 or
