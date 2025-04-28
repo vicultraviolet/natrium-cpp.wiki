@@ -44,7 +44,7 @@ In the installer, make sure "Shader Toolchain Debug Symbols - 64 bit" is checked
 
 ![image](https://github.com/user-attachments/assets/9f7b3525-a6eb-4c7f-bd6e-17410ce93181)
 
-Natrium already comes with glm as a submodule, so you don't need to install glm in the sdk
+_Natrium already comes with glm as a submodule, so you don't need to install glm in the sdk_
 
 ### Linux
 
