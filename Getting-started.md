@@ -73,16 +73,14 @@ sudo pacman -S shaderc
 ```
 
 # Building
-Natrium uses the premake5 build system, but here is info if you wish to use a [custom build system](https://github.com/vicultraviolet/natrium-cpp/wiki/Getting-started#custom-build-systems)
+Natrium uses [premake5](https://premake.github.io/), a meta build system, which means it's used to generate other build system files like Visual Studio project files or Makefiles, but, you can use the existing premake files as a reference if you wish to use another build system
 
-You can download premake5 from https://premake.github.io, although you can find premake5 binaries in dependencies/premake/bin/
-
-You can find an example application here: https://github.com/vicultraviolet/natrium-cpp-example
+You can download premake5 from https://premake.github.io, although you can find binaries in `dependencies/premake/bin/`
 
 To generate project files, you first need to define a workspace and output directories, e.g.:
 
 ```lua
-OUTPUT_DIR = "%{cfg.buildcfg}-%{cfg.system}"`
+OUTPUT_DIR = "%{cfg.buildcfg}-%{cfg.system}"
 
 workspace "Example"
     architecture "x64"
@@ -95,6 +93,72 @@ workspace "Example"
 include "natrium-cpp/Natrium-Premake.lua"
 
 project "YourProjectName"
+    -- your project info
 ```
 
-# Custom build systems
+_For more info on the premake files, see https://github.com/vicultraviolet/natrium-cpp-example_
+
+You can generate project files by running, for example:
+
+```
+.\natrium-cpp\dependencies\premake\bin\windows\premake5.exe vs2022
+```
+
+or
+
+```
+./natrium-cpp/dependencies/premake/bin/linux/premake5 gmake
+```
+
+Then, just build it by hitting F5 on Visual Studio, running `make config=dbg`, or whatever build system you generated and you should get binaries in the directory you provided!
+
+# Library initialization
+To initialize the Natrium library, simply do:
+
+```cpp
+Na::Context context = Na::Context::Initialize();
+// do awesome stuff here
+context.Shutdown();
+```
+
+**IMPORTANT: The context variable should live for the entire duration of the program**
+
+A minimal application of the Natrium library looks like this:
+
+```cpp
+#include "Pch.hpp" // your precompiled header
+#include "Natrium-Core/Natrium.hpp" // includes all files from Natrium
+
+Na::Logger<> logger{"Example", &std::cout};
+
+int main(int argc, char* argv[])
+{
+    try {
+	Na::Context context = Na::Context::Initialize();
+
+        logger(Na::Trace, "Hello, world!");
+
+	context.Shutdown();
+    } catch (const std::exception& e)
+    {
+	logger.fmt(Na::Fatal, "Unhandled exception reached main! {}", e.what());
+	return -1;
+    }
+    return 0;
+}
+
+#if (defined(NA_PLATFORM_WINDOWS) && defined(NA_CONFIG_DIST))
+int APIENTRY WinMain(
+    HINSTANCE hInst,
+    HINSTANCE hInstPrev,
+    PSTR cmdline,
+    int cmdshow
+)
+{
+	return main(__argc, __argv);
+}
+#endif 
+
+```
+
+Enjoy!
