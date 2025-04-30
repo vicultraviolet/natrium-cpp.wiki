@@ -142,4 +142,6 @@ int main(int argc, char* argv[])
 }
 ```
 
+You might have noticed `main` is actually a macro, and that's because the entry point of your program is actually handled by Natrium for more platform agnostic code and a cleaner main function without try catch statements.
+
 Enjoy!
