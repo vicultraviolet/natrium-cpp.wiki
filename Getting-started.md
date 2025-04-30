@@ -133,32 +133,13 @@ Na::Logger<> logger{"Example", &std::cout};
 
 int main(int argc, char* argv[])
 {
-    try {
-	Na::Context context = Na::Context::Initialize();
+    Na::Context context = Na::Context::Initialize();
 
-        logger(Na::Trace, "Hello, world!");
+    logger(Na::Trace, "Hello, world!");
 
-	context.Shutdown();
-    } catch (const std::exception& e)
-    {
-	logger.fmt(Na::Fatal, "Unhandled exception reached main! {}", e.what());
-	return -1;
-    }
+    context.Shutdown();
     return 0;
 }
-
-#if (defined(NA_PLATFORM_WINDOWS) && defined(NA_CONFIG_DIST))
-int APIENTRY WinMain(
-    HINSTANCE hInst,
-    HINSTANCE hInstPrev,
-    PSTR cmdline,
-    int cmdshow
-)
-{
-	return main(__argc, __argv);
-}
-#endif 
-
 ```
 
 Enjoy!
