@@ -127,7 +127,7 @@ A minimal application of the Natrium library looks like this:
 
 ```cpp
 #include "Pch.hpp" // your precompiled header
-#include "Natrium-Core/Natrium.hpp" // includes all files from Natrium
+#include "Natrium/Natrium.hpp" // includes all files from Natrium
 
 Na::Logger<> logger{"Example", &std::cout};
 
