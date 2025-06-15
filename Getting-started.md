@@ -129,15 +129,14 @@ A minimal application of the Natrium library looks like this:
 #include "Pch.hpp" // your precompiled header
 #include <Natrium/Natrium.hpp>         // includes all files from Natrium
 
-Na::Logger<> logger{"Example", &std::cout};
+Na::Logger<> logger{"Example"};
 
 int main(int argc, char* argv[])
 {
-    Na::Context context = Na::Context::Initialize();
+    Na::Context context(initialize);
 
-    logger(Na::Trace, "Hello, world!");
+    logger.print(Na::Trace, "Hello, world!");
 
-    context.Shutdown();
     return 0;
 }
 ```
