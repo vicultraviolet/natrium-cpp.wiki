@@ -132,7 +132,8 @@ Na::Logger<> logger{"Example"};
 
 int main(int argc, char* argv[])
 {
-    Na::Context context(initialize);
+    Na::ContextInitInfo context_info{};
+    Na::Context context(context_info);
 
     logger.print(Na::Trace, "Hello, world!");
 
