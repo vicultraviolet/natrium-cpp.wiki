@@ -116,9 +116,9 @@ Then, just build it by hitting F5 on Visual Studio, running `make config=dbg`, o
 To initialize the Natrium library, simply do:
 
 ```cpp
-Na::Context context(initialize);
+Na::ContextInitInfo context_info{};
+Na::Context context(context_info);
 ```
-`initialize` is a dummy parameter to differentiate the default constructor from the one that actually does the initialization
 
 **IMPORTANT: The context variable should live for the entire duration of the program**
 
