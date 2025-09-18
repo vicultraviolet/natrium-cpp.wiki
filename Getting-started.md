@@ -72,6 +72,37 @@ sudo pacman -S vulkan-devel
 sudo pacman -S shaderc
 ```
 
+#### Building Shaderc from source
+
+You might run into issues with installing shaderc depending on your distro version, so building from source will be needed.
+
+First, clone the shaderc repository
+
+```
+git clone https://github.com/google/shaderc.git
+cd shaderc
+```
+
+Generate the build files
+
+```
+mkdir build
+cd build
+cmake ..
+```
+
+Build shaderc
+
+```
+cmake --build .
+```
+
+After a successful build, install shaderc to your system:
+
+```
+sudo cmake --install .
+```
+
 ## OpenAL
 
 ### Windows
