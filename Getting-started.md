@@ -72,6 +72,55 @@ sudo pacman -S vulkan-devel
 sudo pacman -S shaderc
 ```
 
+## OpenAL
+
+### Windows
+
+Natrium comes with OpenAL headers and binaries in `dependencies/openal-soft/`, but since the binaries are too large for GitHub, you have to extract the `dependencies/openal-soft/lib.zip`
+
+### Linux
+
+```
+sudo apt install libopenal-dev
+```
+
+or
+
+```
+sudo dnf install openal-soft-devel
+```
+
+or
+
+```
+sudo pacman -S openal
+```
+
+## libsndfile
+
+### Windows
+
+Natrium comes with libsndfile headers and binaries in `dependencies/libsndfile/`
+
+### Linux
+
+```
+sudo apt install libsndfile1-dev
+```
+
+or
+
+```
+sudo dnf install libsndfile-devel
+```
+
+or
+
+```
+sudo pacman -S libsndfile
+```
+
+
 # Building
 Natrium uses [premake5](https://premake.github.io/), a meta build system, which means it's used to generate other build system files like Visual Studio project files or Makefiles, but, you can use the existing premake files as a reference if you wish to use another build system
 
